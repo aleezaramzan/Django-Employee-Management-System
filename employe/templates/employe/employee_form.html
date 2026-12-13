@@ -1,0 +1,44 @@
+
+{% extends 'employe/bootstrap.html' %}
+
+{% block title %}Employee Form{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Employee Form</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button type="submit" class="btn btn-success">
+                            Save Employee
+                        </button>
+
+                        <a href="{% url 'employee' %}" class="btn btn-secondary">
+                            Back to Employee List
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+
+{% extends 'employe/bootstrap.html' %}
+
+{% block title %}Department Form{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Department Form</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button type="submit" class="btn btn-success">
+                            Save Department
+                        </button>
+
+                        <a href="{% url 'department' %}" class="btn btn-secondary">
+                            Back to Department List
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

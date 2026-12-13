@@ -1,0 +1,78 @@
+
+{% extends 'employe/bootstrap.html' %}
+
+{% block title %}Employee Management{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Employee Management</h2>
+
+        <a href="{% url 'employee_add' %}" class="btn btn-primary">
+            Add Employee
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Employee List</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Salary</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for e in employees %}
+                        <tr>
+                            <td>{{ e.id }}</td>
+                            <td>{{ e.name }}</td>
+                            <td>{{ e.email }}</td>
+                            <td>{{ e.salary }}</td>
+                            <td>{{ e.department }}</td>
+
+                            <td>
+                                <a href="{% url 'employee_edit' e.id %}"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'employee_delete' e.id %}"
+                                   class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                No employees added yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
